@@ -1,0 +1,39 @@
+#!/bin/bash
+
+echo "Starting all emulator tests..."
+
+# Run R-type (Ri) test with -v flag
+echo -e "\nRunning Ri (R-type with initialization) test..."
+./riscv -v -r ./code/input/Ri/Ri.input > ./code/out/Ri/Ri.trace
+python3 emulator_tester.py Ri/Ri
+
+# Run I-type tests (non-load and load)
+echo -e "\nRunning I-type (non-load) test..."
+./riscv -r ./code/input/I/I.input > ./code/out/I/I.trace
+python3 emulator_tester.py I/I
+
+echo -e "\nRunning I-type (load) test..."
+./riscv -r ./code/input/I/L.input > ./code/out/I/L.trace
+python3 emulator_tester.py I/L
+
+# Run S-type test
+echo -e "\nRunning S-type test..."
+./riscv -r ./code/input/S/S.input > ./code/out/S/S.trace
+python3 emulator_tester.py S/S
+
+# Run SB-type test
+echo -e "\nRunning SB-type test..."
+./riscv -r ./code/input/SB/SB.input > ./code/out/SB/SB.trace
+python3 emulator_tester.py SB/SB
+
+# Run U-type test
+echo -e "\nRunning U-type test..."
+./riscv -r ./code/input/U/U.input > ./code/out/U/U.trace
+python3 emulator_tester.py U/U
+
+# Run UJ-type test
+echo -e "\nRunning UJ-type test..."
+./riscv -r ./code/input/UJ/UJ.input > ./code/out/UJ/UJ.trace
+python3 emulator_tester.py UJ/UJ
+
+echo -e "\nAll tests finished."
